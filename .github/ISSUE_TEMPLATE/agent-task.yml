@@ -1,0 +1,53 @@
+name: Agent task
+description: Brief an AI employee on a piece of work
+title: "[Task] "
+labels: ["agent-task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write this like you'd brief a new teammate. After you submit, add a comment that mentions `@claude` to start the work.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role
+      description: Which employee should own this?
+      options:
+        - Engineer
+        - Designer
+        - Writer
+        - Analyst
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What needs to happen
+      description: The outcome you want, in a few sentences.
+      placeholder: Add a pricing page with three plans (Free, Pro, Team) and a short FAQ.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: A checklist the reviewer will use.
+      placeholder: |
+        - [ ] Page is reachable at /pricing
+        - [ ] Works on mobile
+        - [ ] Tests pass
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Links, files, examples or constraints the agent should know about.
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Normal
+        - High
+        - Low
